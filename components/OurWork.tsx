@@ -65,10 +65,20 @@ export default function OurWork() {
           {projects.map((project) => (
             <article
               key={project.id}
-              className={`group relative bg-slate-900/60 rounded-2xl border border-slate-800/80 overflow-hidden hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between ${
+              className={`group relative bg-slate-900/60 rounded-2xl border border-slate-800/80 overflow-hidden hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between cursor-pointer ${
                 project.featured ? "md:col-span-2" : ""
               }`}
             >
+              {/* Stretches the demo link across the entire card without nesting <a> tags */}
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              >
+                <span className="sr-only">Open {project.title} live demo</span>
+              </a>
+
               <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-800/80 bg-gradient-to-br from-slate-950 via-indigo-950/40 to-slate-900 flex items-center justify-center">
                 <span className="text-xs font-mono tracking-[0.25em] text-slate-500 uppercase">
                   {project.accentLabel}
@@ -96,15 +106,10 @@ export default function OurWork() {
                   </p>
                 </div>
 
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-300 hover:underline w-fit"
-                >
+                <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-300 group-hover:underline w-fit">
                   <span>View Project</span>
                   <ExternalLink className="w-4 h-4 text-pink-400" aria-hidden="true" />
-                </a>
+                </span>
               </div>
             </article>
           ))}
