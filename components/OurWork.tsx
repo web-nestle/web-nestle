@@ -8,6 +8,7 @@ interface Project {
   description: string;
   image: string;
   imageAlt: string;
+  accentLabel: string;
   url: string;
   featured: boolean;
 }
@@ -21,6 +22,7 @@ const projects: Project[] = [
       "A storefront concept crafted for artisan and handmade goods, pairing tactile product presentation with a clean shopping flow to turn casual browsers into buyers.",
     image: "/serendipity-demo.png",
     imageAlt: "Serendipity handmade products e-commerce website preview",
+    accentLabel: "ARTISAN STOREFRONT",
     url: "https://serendipity-ivory.vercel.app/",
     featured: false,
   },
@@ -32,6 +34,7 @@ const projects: Project[] = [
       "An editorial bakery experience built to make pastries, cakes, and signature bakes look irresistible on mobile while guiding visitors straight toward orders and visits.",
     image: "/heaven-palace-demo.png",
     imageAlt: "The Heaven Palace premium bakery website preview",
+    accentLabel: "BAKERY SHOWCASE",
     url: "https://the-heaven-palace.vercel.app/",
     featured: false,
   },
@@ -66,15 +69,19 @@ export default function OurWork() {
                 project.featured ? "md:col-span-2" : ""
               }`}
             >
-              {project.image && (
-                <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-800/80 bg-slate-950">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-800/80 bg-gradient-to-br from-slate-950 via-indigo-950/40 to-slate-900 flex items-center justify-center">
+                <span className="text-xs font-mono tracking-[0.25em] text-slate-500 uppercase">
+                  {project.accentLabel}
+                </span>
+                {project.image && (
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    loading="eager"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                </div>
-              )}
+                )}
+              </div>
 
               <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
                 <div>
