@@ -7,6 +7,7 @@ interface Project {
   category: string;
   description: string;
   image: string;
+  imageAlt: string;
   url: string;
   featured: boolean;
 }
@@ -18,7 +19,8 @@ const projects: Project[] = [
     category: "E-commerce",
     description:
       "A storefront concept crafted for artisan and handmade goods, pairing tactile product presentation with a clean shopping flow to turn casual browsers into buyers.",
-    image: "",
+    image: "/serendipity-demo.png",
+    imageAlt: "Serendipity handmade products e-commerce website preview",
     url: "https://serendipity-ivory.vercel.app/",
     featured: false,
   },
@@ -28,7 +30,8 @@ const projects: Project[] = [
     category: "Business Websites",
     description:
       "An editorial bakery experience built to make pastries, cakes, and signature bakes look irresistible on mobile while guiding visitors straight toward orders and visits.",
-    image: "",
+    image: "/heaven-palace-demo.png",
+    imageAlt: "The Heaven Palace premium bakery website preview",
     url: "https://the-heaven-palace.vercel.app/",
     featured: false,
   },
@@ -40,11 +43,9 @@ export default function OurWork() {
       id="work"
       className="relative bg-[#07090e] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden text-slate-100 border-t border-slate-900/50"
     >
-      {/* Background ambient gradient glow matching website language */}
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[350px] sm:w-[700px] h-[350px] sm:h-[700px] bg-gradient-to-tr from-pink-600/10 via-purple-600/10 to-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold tracking-widest text-indigo-300 uppercase mb-4 shadow-sm">
             OUR WORK
@@ -57,7 +58,6 @@ export default function OurWork() {
           </p>
         </div>
 
-        {/* Projects Grid (SSR-visible on initial HTML render) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project) => (
             <article
@@ -70,7 +70,7 @@ export default function OurWork() {
                 <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-800/80 bg-slate-950">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
@@ -103,7 +103,6 @@ export default function OurWork() {
           ))}
         </div>
 
-        {/* Bottom Section CTA */}
         <div className="mt-20 text-center">
           <p className="text-sm text-slate-400 mb-4 font-normal">Have a project in mind?</p>
           <a
